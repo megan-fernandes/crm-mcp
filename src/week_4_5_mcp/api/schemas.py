@@ -9,6 +9,7 @@ OrderStatus = Literal["pending", "confirmed", "processing", "shipped", "delivere
 
 
 class CustomerOut(BaseModel):
+    gateway_id: str
     id: str
     name: str
     email: str | None
@@ -33,7 +34,9 @@ class OrderItemOut(BaseModel):
 
 
 class OrderOut(BaseModel):
+    gateway_id: str
     id: str
+    customer_gateway_id: str
     customer_id: str
     status: OrderStatus
     total_amount: Decimal
@@ -60,3 +63,29 @@ class CustomerOffsetPage(BaseModel):
     limit: int
     total: int
     total_pages: int
+
+
+class OrderOffsetPage(BaseModel):
+    items: list[OrderOut]
+    page: int
+    limit: int
+    total: int
+    total_pages: int
+
+
+class BulkStatusUpdateRequest(BaseModel):
+    current_status: CustomerStatus
+    new_status: CustomerStatus
+    limit: int | None = None
+
+
+class BulkStatusUpdateResult(BaseModel):
+    updated: int
+
+
+class CustomerCountResult(BaseModel):
+    count: int
+
+
+class OrderStatusUpdate(BaseModel):
+    status: OrderStatus
